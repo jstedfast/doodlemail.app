@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setting up Gmail for the first time — Doodle Mail</title>
+  <meta name="description" content="Register Doodle Mail with Google, download the Desktop app JSON, save gmail_secret.json on Windows or Linux and sign in to Gmail.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / <a href="getting-started.html">Getting started</a></p>
+    <h1>Setting up Gmail</h1>
+    <p class="lead">If Doodle Mail asks for <code>gmail_secret.json</code>, register your copy of the app with Google. You’ll download one file, put it in your Doodle Mail profile and sign in through your browser.</p>
+    <p>Already have the Desktop app JSON? <a href="#file">Jump to where to save it.</a> If Google sign-in already works, you don’t need a new registration.</p>
+
+    <section id="register">
+      <h2>1. Register a desktop app with Google</h2>
+      <p>For <strong>one Google account</strong>, use Google’s Personal mode. Only the account that creates the registration can use it. If you plan to connect <strong>several Google accounts</strong>, follow the <a href="#multiple">multiple-account instructions</a> instead. You can’t switch a Personal project to another mode later.</p>
+      <ol>
+        <li>Open <a href="https://console.cloud.google.com/auth/overview/personal">Google’s Personal mode setup</a>. Check the profile picture in the top right and sign in with the account you want to use in Doodle Mail.</li>
+        <li>If Google shows a <strong>Personal mode project</strong> menu, choose <strong>Create a new project</strong>. If this is your first one, Google creates it when you continue. Note the project name for the next step.</li>
+        <li>Under <strong>Application type</strong>, choose <strong>Desktop app</strong>, not Web application. You don’t need to enter a website or redirect URL. Review the terms, accept them if you agree and click <strong>Continue</strong>.</li>
+        <li>In <strong>OAuth client created</strong>, click <strong>Download JSON</strong> before closing the dialog. Save the file somewhere you can find it, such as Downloads.</li>
+      </ol>
+      <aside class="tip"><strong>Keep the file private.</strong> It contains the client ID and secret, not your Gmail password. Google won’t show the full secret again after you close the dialog. Never post the file or a screenshot of its contents in a support request.</aside>
+    </section>
+
+    <section id="apis">
+      <h2>2. Enable Gmail and contacts</h2>
+      <p>In the <a href="https://console.cloud.google.com/apis/library">Google Cloud API Library</a>, check the project selector at the top. Choose the same project you used for the desktop app.</p>
+      <ol>
+        <li>Search for <strong>Gmail API</strong>, open it and click <strong>Enable</strong>. Doodle Mail uses it to look up the addresses you can send from.</li>
+        <li>Return to <strong>APIs &amp; Services → Library</strong>. Search for <strong>People API</strong>, open it and click <strong>Enable</strong> to sync Google Contacts.</li>
+      </ol>
+      <p>If a page shows <strong>Manage</strong> instead of Enable, that API is already on.</p>
+    </section>
+
+    <section id="file">
+      <h2>3. Save the file in your Doodle Mail profile</h2>
+      <p>Rename the downloaded file to <code>gmail_secret.json</code> without editing its contents. Move it into your profile folder, beside <code>settings.json</code>, not into the folder where the app is installed. If the <strong>DoodleMail</strong> folder doesn’t exist yet, create it.</p>
+      <h3>Windows</h3>
+      <p>Press <kbd>Win+E</kbd> to open File Explorer. Paste <code>%LOCALAPPDATA%</code> into the address bar and press <kbd>Enter</kbd>. Open <strong>DoodleMail</strong> and move the file there. The full path should be:</p>
+      <p><code>%LOCALAPPDATA%\DoodleMail\gmail_secret.json</code></p>
+      <p>In Windows 11, choose <strong>View → Show → File name extensions</strong> to check that the name doesn’t end in <code>.json.json</code>.</p>
+      <h3>Linux</h3>
+      <p>In your file manager, open your home folder. Press <kbd>Ctrl+H</kbd> to show hidden folders, then open <strong>.local → share → DoodleMail</strong>. The usual path is:</p>
+      <p><code>~/.local/share/DoodleMail/gmail_secret.json</code></p>
+      <p>If you’ve set a custom data directory, use <code>$XDG_DATA_HOME/DoodleMail/gmail_secret.json</code> instead. In the file’s permissions, allow only your user to read it.</p>
+      <aside class="tip">Leave the file in place after signing in. Doodle Mail reads it again when renewing access to Google. The same file serves all Google accounts in this profile.</aside>
+    </section>
+
+    <section id="sign-in">
+      <h2>4. Add your Gmail account</h2>
+      <ol>
+        <li>If you’re already on <strong>Choose your email provider</strong>, click <strong>Gmail</strong> to retry with the new file. Otherwise, open Doodle Mail and choose <strong>File → Account info → Add account</strong> if the setup window doesn’t appear.</li>
+        <li>If prompted, enter your Google account’s email address and click <strong>Continue</strong>. If you see a list of providers, choose <strong>Gmail</strong>.</li>
+        <li>In your browser, choose the same address. Review the permissions. Gmail access is required to read and send mail. Allow contacts access if you want to sync and edit Google Contacts. Google Workspace may also ask about directory access for photos.</li>
+        <li>Return to Doodle Mail. Open the account’s <strong>Inbox</strong> and send yourself a test message. To check contacts, open <strong>People</strong> on the left, select <strong>Your contacts</strong> under the account and choose <strong>View → Sync</strong>.</li>
+      </ol>
+    </section>
+
+    <section id="multiple">
+      <h2>What if I have several Google accounts?</h2>
+      <p>Instead of Personal mode, create one <strong>External</strong> project in <strong>Testing</strong> for your accounts. With Gmail access, Google’s test authorizations expire after seven days, so you’ll need to sign in again. Personal mode avoids that weekly renewal for a single account.</p>
+      <ol>
+        <li>In the <a href="https://console.cloud.google.com/projectcreate">Google Cloud console</a>, name a new project, click <strong>Create</strong> and select it at the top. <a href="#apis">Enable the Gmail and People APIs</a> in that project, then return here.</li>
+        <li>Open <a href="https://console.cloud.google.com/auth/branding">Google Auth Platform → Branding</a> and click <strong>Get started</strong>. Enter an app name such as <strong>Doodle Mail</strong> and your support email. Choose <strong>External</strong> for the audience, enter your contact email, review the policy and finish creating the app.</li>
+        <li>Open <strong>Audience</strong> and leave the publishing status at <strong>Testing</strong>. Under <strong>Test users → Add users</strong>, add each Google address you’ll use, including your own, and click <strong>Save</strong>.</li>
+        <li>Under <strong>Data Access → Add or remove scopes</strong>, select <code>openid</code> and <code>email</code> for identification, <code>https://mail.google.com/</code> for mail and <code>https://www.googleapis.com/auth/contacts</code> for contacts. For Workspace directory photos, include <code>https://www.googleapis.com/auth/directory.readonly</code>. Use <strong>Manually add scopes</strong> if a scope is missing. Click <strong>Update</strong> and save.</li>
+        <li>Open <strong>Clients → Create client</strong>, choose <strong>Desktop app</strong>, enter a name and click <strong>Create</strong>. Click <strong>Download JSON</strong> before closing the dialog.</li>
+      </ol>
+      <p><a href="#file">Save the file once</a>, then repeat <a href="#sign-in">Add your Gmail account</a> for each test user. Don’t replace the file for each mailbox.</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>What if Google sign-in doesn’t work?</h2>
+      <ul>
+        <li><strong>Doodle Mail still asks for the file:</strong> Check the <a href="#file">file name and location</a>, confirm you downloaded a Desktop app registration and restart Doodle Mail. If you missed the download, create a new Desktop app client under <strong>Google Auth Platform → Clients</strong> and download its JSON immediately.</li>
+        <li><strong>Google says <code>client_user_mismatch</code>:</strong> Choose the account that created the Personal mode registration. For External testing, check the address under <strong>Audience → Test users</strong>.</li>
+        <li><strong>Work or school account blocked:</strong> Ask your Google Workspace administrator whether IMAP and the requested Google permissions are allowed.</li>
+        <li><strong>Mail works but contacts don’t:</strong> Check that the People API is enabled in the right project. In Mail, select the account’s Inbox, open the <strong>View</strong> tab next to Home and choose <strong>Reconnect… → Connect</strong> to grant contacts access.</li>
+      </ul>
+      <p>See Google’s <a href="https://support.google.com/cloud/answer/15544987?hl=en#personal-mode-onboarding">Personal mode instructions</a> and <a href="https://support.google.com/cloud/answer/15549945?hl=en">audience settings</a> for more details.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="getting-started.html">← Getting started</a><a class="link" href="contacts.html">Contacts →</a></footer>
+</body>
+</html>

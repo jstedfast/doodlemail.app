@@ -25,6 +25,7 @@ footer { border-top: 1px solid var(--rule); }
 .guide { max-width: 46rem; padding: 2.8rem 0; }
 .guide h1 { font-size: clamp(2.6rem, 5.5vw, 4rem); }
 .guide h2 { font-size: clamp(1.7rem, 3.4vw, 2.25rem); margin-bottom: 1rem; line-height: 1.15; letter-spacing: -.035em; }
+.guide section > h3 { margin: 1.4rem 0 .4rem; }
 .guide section { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 2rem; }
 .guide section:target h2 { color: var(--teal); }
 .guide p + p, .guide section > :is(ol, ul) > li + li { margin-top: .85rem; }
