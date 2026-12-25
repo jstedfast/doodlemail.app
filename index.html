@@ -10,8 +10,10 @@
   <meta property="og:description" content="Find the email you half remember. Open-source desktop email for Windows and Linux.">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/icon.png" type="image/png">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="site.css">
   <script defer src="demo.js"></script>
+  <script defer src="screenshots.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -20,6 +22,7 @@
     <nav aria-label="Main">
       <a href="#search">Search demo</a>
       <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
       <a href="docs/index.html">Docs</a>
       <a href="https://github.com/jstedfast/DoodleMail">GitHub</a>
       <a class="button" href="#download">Download</a>
@@ -88,6 +91,32 @@
           <p>Compose in rich or plain text, choose a signature for each account and schedule delivery. Sign and encrypt mail with OpenPGP or S/MIME.</p>
         </article>
       </div>
+    </section>
+
+    <section class="wrap" id="screenshots">
+      <h2>Screenshots</h2>
+      <p class="lead">Select a screenshot to enlarge it. The messages and contacts are fictional.</p>
+      <div class="gallery">
+        <a href="img/inbox.png">
+          <img src="img/inbox.png" width="1296" height="810" loading="lazy" alt="Folders, inbox and an open message from Maya Patel side by side in light mode">
+          <span>Inbox and reading pane</span>
+        </a>
+        <a href="img/search.png">
+          <img src="img/search.png" width="1296" height="810" loading="lazy" alt="Search results for trail with a monthly chart and the North Shore trail map PDF selected">
+          <span>Search in dark mode</span>
+        </a>
+        <a href="img/people.png">
+          <img src="img/people.png" width="1296" height="810" loading="lazy" alt="Contact list with starred favorites and Maya’s contact details open">
+          <span>Contacts and favorites</span>
+        </a>
+      </div>
+      <dialog id="preview" aria-labelledby="preview-title">
+        <div>
+          <strong id="preview-title"></strong>
+          <a href="img/inbox.png">Full size</a>
+          <button type="button" autofocus>Close</button>
+        </div>
+      </dialog>
     </section>
 
     <section class="band" id="download">
