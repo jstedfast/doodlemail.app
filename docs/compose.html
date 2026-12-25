@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing email — Doodle Mail</title>
+  <meta name="description" content="Format a message, attach files, choose a signature per account, reopen drafts, undo a send or schedule delivery.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / 04</p>
+    <h1>Writing email</h1>
+    <section id="format">
+      <h2>How do I add a link, picture or attachment?</h2>
+      <p>Choose <strong>New mail</strong> and check the <strong>From</strong> address. Choose <strong>HTML</strong> for formatting and inline pictures, or <strong>Plain text</strong> for words alone. You can attach files in either format.</p>
+      <ul>
+        <li><strong>Link:</strong> In HTML, select the words to link and press <kbd>Ctrl+K</kbd>. Or type a URL followed by a space.</li>
+        <li><strong>Picture in the message:</strong> Place the cursor where the picture belongs, choose <strong>Insert picture</strong> and select a PNG or JPEG. The picture travels with the message.</li>
+        <li><strong>File:</strong> Choose <strong>Attach file</strong>. Check the cards below the subject and use a card’s menu to remove a file.</li>
+      </ul>
+    </section>
+
+    <section id="signatures">
+      <h2>How do I change my signature?</h2>
+      <ol>
+        <li>Open <strong>Settings → Accounts → Signatures</strong> and choose the sending account.</li>
+        <li>Choose <strong>Add signature</strong> or <strong>Edit signature</strong> beside an existing one. Give it a name, edit the text and save it.</li>
+        <li>Choose one default for new messages and another for replies and forwards. Choose <strong>(No signature)</strong> for either if you’d rather add it yourself.</li>
+      </ol>
+      <aside class="tip delivery">
+        <img src="../img/icon.png" width="56" height="56" alt="">
+        <div>Special delivery from <strong>The Dood</strong><br><small>Sent by <a href="https://doodlemail.app">Doodle Mail</a></small></div>
+      </aside>
+      <p>New accounts start with The Dood on new messages only. HTML mail includes the little dog as an embedded picture; plain text keeps the words. Editing one account’s signature won’t change another’s.</p>
+      <p>For a one-off choice, open <strong>Signatures</strong> in the composer. If you’ve edited or removed the automatic signature, switching accounts won’t replace your work.</p>
+    </section>
+
+    <section id="drafts">
+      <h2>Where are my drafts?</h2>
+      <p>Press <kbd>Ctrl+S</kbd> to save without closing the editor. Doodle Mail also saves changes every 30 seconds. Double-click a message in <strong>Drafts</strong> to keep writing.</p>
+      <p>IMAP drafts start in local Drafts and move to the account’s Drafts folder after upload. If you’re offline, look locally first. Drafts for POP3 or without a sending account stay local.</p>
+    </section>
+
+    <section id="schedule">
+      <h2>Can I undo a send or schedule delivery?</h2>
+      <p><strong>Send now with a safety window:</strong> Choose <strong>Send</strong>. During the countdown, choose <strong>Undo</strong> to return to the editor or <strong>Send now</strong> to skip the wait. Change the default ten seconds under <strong>Settings → Mail → Compose → Undo send</strong>. Undo can’t recall a message once sending starts.</p>
+      <p><strong>Send later:</strong> Open the arrow beside <strong>Send → Schedule Send</strong>. Pick a local date and time and confirm. Open <strong>Outbox</strong> and select the message to check its scheduled time. To cancel, remove the pending entry before delivery begins.</p>
+      <aside class="tip"><strong>Keep Doodle Mail open and connected.</strong> Scheduling happens on this computer. If the app is closed at the scheduled time, it picks up overdue mail when you open it again. Scheduled mail has no Undo countdown.</aside>
+      <p><a href="troubleshooting.html#outbox">What if delivery is on hold?</a></p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="contacts.html">Contacts →</a></footer>
+</body>
+</html>

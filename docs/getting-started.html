@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started — Doodle Mail</title>
+  <meta name="description" content="Install Doodle Mail on Windows or Linux and connect Gmail, Microsoft 365, IMAP or POP3 accounts.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / 01</p>
+    <h1>Getting started</h1>
+    <p class="lead">Doodle Mail works with your existing email address. You can also skip sign-in and start with a local archive.</p>
+
+    <section id="install">
+      <h2>How do I install or update Doodle Mail?</h2>
+      <p>Choose your system on the <a href="../index.html#download">downloads page</a>. These x64 nightly builds are prereleases. If you’ve used Doodle Mail before, close it and <a href="privacy.html#backup">back up your profile</a> first. Updates use the same installer and the same profile.</p>
+      <ul>
+        <li><strong>Windows:</strong> Run <code>DoodleMail-win-x64.exe</code>. The installer is unsigned, so Windows may show an unknown publisher warning. If prompted, install Microsoft’s WebView2 Evergreen Runtime. Open Doodle Mail from the Start menu.</li>
+        <li><strong>Debian or Ubuntu:</strong> In your download directory, run <code>sudo apt install ./doodlemail-linux-amd64.deb</code>.</li>
+        <li><strong>Fedora:</strong> In your download directory, run <code>sudo dnf install ./doodlemail-linux-x86_64.rpm</code>.</li>
+      </ul>
+      <p>On Linux, open Doodle Mail from the desktop launcher or run <code>doodlemail</code>. No separate .NET installation is needed.</p>
+    </section>
+
+    <section id="providers">
+      <h2>Which email providers can I use?</h2>
+      <ul>
+        <li><strong>Gmail and Google Workspace:</strong> Sign in through your browser. If your build doesn’t have Google sign-in configured, follow the <a href="https://github.com/jstedfast/DoodleMail#register-a-google-oauth-desktop-client">Google desktop client setup</a> before adding the account.</li>
+        <li><strong>Microsoft 365 and Outlook.com:</strong> Choose <strong>Microsoft 365</strong> and sign in through your browser. Your organization must allow IMAP access and SMTP AUTH for sending.</li>
+        <li><strong>Other mail provider:</strong> Choose IMAP to work with your server’s folders, or POP3 to download messages to the local Inbox. Both use SMTP to send mail.</li>
+      </ul>
+    </section>
+
+    <section id="account">
+      <h2>How do I add an email account?</h2>
+      <ol>
+        <li>On first launch, enter your email address and choose <strong>Continue</strong>. If Doodle Mail is already open, choose <strong>File → Account info → Add account</strong>.</li>
+        <li>Doodle Mail looks up settings using the domain after the @ sign. If it can’t find a match, choose your provider. Follow the browser prompts if sign-in opens.</li>
+        <li>For manual setup, enter a name for the account and the name recipients should see. Check the incoming server against your provider’s instructions, choose <strong>Continue</strong>, then check the outgoing server and choose <strong>Finish</strong>.</li>
+        <li>For IMAP, review the suggested Sent and Drafts folders. You can change them later under <strong>Settings → Accounts → Your accounts → Manage → Filing folders</strong>.</li>
+      </ol>
+      <p>Repeat for each address. Select <a href="organize.html#inbox">Unified Inbox</a> to read incoming mail together without moving it between accounts.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="search.html">Finding email →</a></footer>
+</body>
+</html>

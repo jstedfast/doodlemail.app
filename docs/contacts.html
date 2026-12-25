@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacts — Doodle Mail</title>
+  <meta name="description" content="Use local, Google and Microsoft address books in People. Import vCards and CSV files, sync contacts and send mail to a list.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / 05</p>
+    <h1>Contacts</h1>
+    <p class="lead">Open <strong>People</strong> on the left and select <strong>Your contacts</strong> under the address book you want to use. Choose <strong>New contact</strong> to add someone there.</p>
+
+    <section id="books">
+      <h2>Which address books sync?</h2>
+      <ul>
+        <li><strong>Local Contacts</strong> stays on this device. Signing in or syncing an account won’t upload these contacts.</li>
+        <li><strong>Google</strong> syncs saved contacts and contact labels. Labels appear as lists. Color categories you create in Doodle Mail stay on this device.</li>
+        <li><strong>Microsoft 365</strong> syncs the default Contacts folder and personal distribution lists. Choose <strong>Add category → Sync Outlook categories</strong> to authorize access to Outlook categories and colors.</li>
+      </ul>
+      <p>To refresh contacts, select the address book in <strong>People</strong>. Open the <strong>View</strong> tab next to <strong>Home</strong> at the top of the window and click <strong>Sync</strong> on the toolbar.</p>
+      <p>If an account needs permission to access contacts, switch to <strong>Mail</strong> on the left and select <strong>Inbox</strong> under that account, not <strong>Unified Inbox</strong>. On the <strong>View</strong> tab, click <strong>Reconnect…</strong> beside <strong>Sync</strong>, then <strong>Connect</strong>. Follow the browser prompts, return to <strong>People</strong> and choose <strong>View → Sync</strong>.</p>
+      <aside class="tip">Changes to synced contacts, including deletions, affect the provider’s copy. To keep a separate copy, right-click a contact, choose <strong>Copy to…</strong> and pick <strong>Local Contacts</strong>.</aside>
+    </section>
+
+    <section id="import">
+      <h2>How do I import or export contacts?</h2>
+      <ol>
+        <li>Select the destination address book in <strong>People</strong>. Choose <strong>Import</strong> on the Home toolbar.</li>
+        <li>Open a vCard file (<code>.vcf</code>) or a comma-separated UTF-8 Outlook export (<code>.csv</code>). For CSV, check the sample and match each column to a contact field or skip it.</li>
+        <li>Review the destination and count before confirming. Import creates new contacts, so importing the same file twice can create duplicates.</li>
+      </ol>
+      <p>To take contacts with you, select their rows and choose <strong>Export</strong>. Use vCard 4.0 by default or vCard 3.0 for older apps. <strong>Share as vCard</strong> attaches the selected contacts to a new message instead.</p>
+    </section>
+
+    <section id="lists">
+      <h2>How do I email a contact list?</h2>
+      <ol>
+        <li>In People, check the contacts you want. Open <strong>New contact → New contact list</strong>, name the list and review its members. Local and Microsoft lists can also include addresses without contact cards. Google lists require saved contacts.</li>
+        <li>Save the list. In a new message, type its name in <strong>To</strong>, <strong>Cc</strong> or <strong>Bcc</strong>. Suggestions include Local Contacts and the selected From account.</li>
+        <li>Hover over the list in the recipient field to review the addresses. Sending expands the list into individual recipients. Use <strong>Bcc</strong> to keep members’ addresses private from one another.</li>
+      </ol>
+      <p>Drafts keep the addresses selected when you added the list. If membership changes, remove the list from the draft and add it again. Categories help you filter people but can’t be used as recipient lists.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="privacy.html">Privacy and security →</a></footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding email — Doodle Mail</title>
+  <meta name="description" content="Try a guided email search with sample messages. Learn to use the date histogram, filter by attachments, type queries and save Smart Folders.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+  <script defer src="../demo.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / 02</p>
+    <h1>Finding email</h1>
+    <p class="lead">Start with one thing you remember. Let the results tell you which clue to try next.</p>
+
+    <section id="tutorial">
+      <h2>Try it: find the trail map</h2>
+      <p>Maya sent you a map before your October hike. You remember opening a PDF, but not the name of the trail. A search for <strong>trail</strong> turned up 16 messages.</p>
+      <p id="hint" role="status"></p>
+      <div class="demo" hidden></div>
+      <noscript><p>Enable JavaScript to try the exercise. October leaves four messages, PDF narrows them to two, and Maya Patel leaves just one: <strong>North Shore trail map</strong>.</p></noscript>
+      <p class="note">This simplified example runs in your browser with fictional messages. It doesn’t connect to your inbox.</p>
+    </section>
+
+    <section id="refine">
+      <h2>How do I do that in my own mail?</h2>
+      <ol>
+        <li>Choose where to look from the menu to the left of the search box. If you’re not sure which mailbox received it, choose <strong>All accounts</strong>. Type a word and press <kbd>Enter</kbd>.</li>
+        <li>In <strong>Refine results → Date range</strong>, hover over a bar for the count. Click to zoom in, or drag across bars to select a stretch of time. The chart uses the date you received each message, oldest on the left. For exact dates, set <strong>From</strong> and <strong>To</strong> and choose <strong>Apply</strong>. Both days count.</li>
+        <li>Under <strong>Attachments</strong>, choose <strong>Documents → PDF</strong>. If PDF is already listed, select it directly. Then choose a name under <strong>Senders</strong>.</li>
+        <li>Too few results? Remove just the date filter above the list. <strong>Clear all</strong> removes the refinements but keeps your original search.</li>
+      </ol>
+      <p>Choose Maya and Sam to see messages from <strong>either</strong> sender. Add PDF to see only their messages with PDFs. The numbers beside each sender take the other filters into account. A message with two PDFs still counts once.</p>
+      <aside class="tip">Looking at folders instead? Choose <strong>Refine</strong> above the message list. You can switch back to <strong>Folders</strong> without losing your choices.</aside>
+    </section>
+
+    <section id="syntax">
+      <h2>Which search terms can I type?</h2>
+      <p>Plain words like <code>trail map</code> search for the whole phrase in the subject, sender or body. Use <code>trail AND map</code> to allow the words in either order. These examples work in both search styles:</p>
+      <ul>
+        <li><code>from:maya ext:pdf</code> finds PDFs from Maya.</li>
+        <li><code>filename:"trail map"</code> looks for the phrase in a file name.</li>
+        <li><code>subject:(invoice OR receipt)</code> finds either word in the subject.</li>
+        <li><code>account:work folder:Archives</code> narrows your current search. Choose <strong>All accounts</strong> first if you’re outside that mailbox.</li>
+      </ul>
+      <p>Under <strong>Settings → Mail → Search → Search syntax</strong>, choose Gmail-style (the default) or Outlook-style for any account. For unread mail with attachments, enter <code>is:unread has:attachment</code> in Gmail style or <code>read:no hasattachment:yes</code> in Outlook style.</p>
+      <p>Prefer a form? Choose the <strong>Search options</strong> sliders at the right of the box. <strong>Advanced options</strong> lets you group rules and preview the query. See the <a href="https://github.com/jstedfast/DoodleMail/blob/master/docs/search.md">full search syntax reference</a> for more examples.</p>
+    </section>
+
+    <section id="save">
+      <h2>How do I save a search as a Smart Folder?</h2>
+      <ol>
+        <li>Put the criteria you want to keep in the search box or <strong>Search options</strong>. For example, try <code>subject:invoice ext:pdf</code>.</li>
+        <li>Open the bookmark menu in the search bar and choose <strong>Save current search…</strong>. Give it a name and choose <strong>Pin to Smart Folders</strong>.</li>
+        <li>Select it under <strong>Smart Folders</strong> in the folder pane to see the latest matches. Use the folder’s <strong>…</strong> menu to assign a shortcut or unpin it.</li>
+      </ol>
+      <p>Doodle Mail saves the query, scope, search style, message filter and sort order. It doesn’t save a snapshot or the temporary choices in <strong>Refine results</strong>. Deleting a saved search never deletes mail.</p>
+      <p><a href="troubleshooting.html#partial">Missing a message you expected to find?</a></p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="organize.html">Organizing email →</a></footer>
+</body>
+</html>

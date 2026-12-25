@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting — Doodle Mail</title>
+  <meta name="description" content="Check mail sync, incomplete search results, held deliveries and duplicate Sent messages, or report a Doodle Mail problem.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / 08</p>
+    <h1>Troubleshooting</h1>
+    <section id="sync">
+      <h2>Why isn’t new mail arriving?</h2>
+      <ol>
+        <li>In <strong>Mail</strong>, select <strong>Inbox</strong> under the affected account in the folder pane. Clear the search box and choose <strong>Filter → All</strong> above the message list.</li>
+        <li>Open the <strong>View</strong> tab next to <strong>Home</strong> at the top of the window. Click <strong>Sync</strong> on the toolbar to refresh the Inbox.</li>
+        <li>If you need to sign in again, click <strong>Reconnect…</strong> beside <strong>Sync</strong>, then <strong>Connect</strong> in the account window. Follow any browser prompts. For a new account, check the <a href="getting-started.html#providers">provider requirements</a>.</li>
+        <li>For manual setup, compare <strong>Settings → Accounts → Your accounts → Manage → Advanced settings</strong> with your provider’s server names, ports and connection settings.</li>
+      </ol>
+      <p>Using POP3? Check that <strong>Download new messages to Local Inbox</strong> is enabled for the account, then look in <strong>Local Folders → Inbox</strong>.</p>
+    </section>
+
+    <section id="partial">
+      <h2>Why are my search results incomplete?</h2>
+      <p>IMAP searches can show cached matches before the server finishes. If a server can’t be reached, those results stay available but may be marked partial. <strong>Not cached</strong> means the app doesn’t know a detail yet, not that it’s absent.</p>
+      <ol>
+        <li>Once you’re back online, open the <strong>View</strong> tab next to <strong>Home</strong> at the top of the window. Click <strong>Sync</strong> on the toolbar to rerun the current search.</li>
+        <li>If you need to sign in again, switch from <strong>Refine results</strong> to <strong>Folders</strong> on the left. Select the affected account’s <strong>Inbox</strong>, not <strong>Unified Inbox</strong> or <strong>Local Folders</strong>. This makes <strong>Reconnect…</strong> available on the <strong>View</strong> tab.</li>
+        <li>Click <strong>Reconnect…</strong>, then <strong>Connect</strong> in the account window. Follow any sign-in prompts. Select the folder you want to refresh, choose <strong>View → Sync</strong> and run your search again.</li>
+      </ol>
+      <aside class="tip">Can’t see the buttons? In a narrow window, look for the circular arrows (<strong>Sync</strong>) or the plug (<strong>Reconnect…</strong>), or open <strong>More (…)</strong> at the end of the View toolbar.</aside>
+      <p>Still missing a message?</p>
+      <ul>
+        <li>Check the menu left of the search box. <strong>All accounts</strong> covers more than Unified Inbox. Broader searches skip Outbox and leave out Junk and Trash unless you choose <strong>Include Junk and Trash</strong>.</li>
+        <li>Choose <strong>Clear all</strong> in Refine results and <strong>Filter → All</strong> above the list. These are separate controls.</li>
+        <li>For better coverage before going offline, enable <strong>Settings → Mail → Search → Offline search</strong>. This can cache small IMAP messages after sync, not the entire mailbox.</li>
+      </ul>
+    </section>
+
+    <section id="outbox">
+      <h2>Why is a message still in Outbox?</h2>
+      <p>Select the message in <strong>Outbox</strong>. A <a href="compose.html#schedule">scheduled message</a> shows its send time. For <strong>Delivery on hold</strong>, read the saved error before choosing what to do.</p>
+      <aside class="tip"><strong>Don’t retry an uncertain delivery right away.</strong> If the connection dropped while sending, the server may already have accepted the message. Check with your provider first. Retrying could send a second copy.</aside>
+      <p>If you’ve confirmed it wasn’t accepted, correct the problem and choose <strong>Retry delivery</strong>. If Doodle Mail recorded that the server accepted the message, only filing remains. It retries filing without sending again, even after a restart.</p>
+    </section>
+
+    <section id="sent">
+      <h2>Why are there two copies in Sent?</h2>
+      <p>Some providers save their own copy. If yours does, open <strong>Settings → Accounts → Your accounts → Manage → Filing folders</strong>, check <strong>My server automatically saves a copy in Sent</strong> and choose <strong>Save</strong>. This prevents an extra upload for future messages. It doesn’t remove existing copies.</p>
+    </section>
+
+    <section id="support">
+      <h2>How do I report a problem?</h2>
+      <p>Open <strong>Settings → General → About Doodle Mail</strong> and choose <strong>Copy all</strong> for version details. In <a href="https://github.com/jstedfast/DoodleMail/issues">GitHub issues</a>, include your operating system, the steps to reproduce the problem, what you expected and what happened instead.</p>
+      <p>Use fictional examples. Remove names, addresses, subjects and message contents from screenshots. Never post credentials, raw logs or profile files.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="getting-started.html">Getting started →</a></footer>
+</body>
+</html>

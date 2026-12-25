@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy and security — Doodle Mail</title>
+  <meta name="description" content="Back up your Doodle Mail profile, control remote images and understand the difference between signing and encrypting mail.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / 06</p>
+    <h1>Privacy and security</h1>
+    <section id="backup">
+      <h2>Where is my mail and how do I back it up?</h2>
+      <p>Close Doodle Mail before copying the entire profile folder to a secure backup location:</p>
+      <ul>
+        <li><strong>Windows:</strong> Paste <code>%LOCALAPPDATA%\DoodleMail</code> into File Explorer’s address bar.</li>
+        <li><strong>Linux:</strong> Open <code>~/.local/share/DoodleMail</code>, or <code>$XDG_DATA_HOME/DoodleMail</code> if you’ve set a custom data directory.</li>
+      </ul>
+      <p>Include the databases, not just the <code>.eml</code> files. They hold folder membership, flags, Outbox schedules and local contacts. The IMAP cache can be incomplete, so a profile backup isn’t a full backup of your server mailbox.</p>
+      <p>Saved credentials use Windows account protection or a key normally held in the Linux desktop keyring. If no keyring is available, Linux falls back to a key file readable by your user. You may need to sign in again on another computer.</p>
+      <aside class="tip">Doodle Mail doesn’t encrypt the local mail archive or its search index. Protect your device and backups with disk encryption. Never share a profile folder in a bug report.</aside>
+    </section>
+
+    <section id="images">
+      <h2>Why are some pictures blocked?</h2>
+      <p>A picture embedded in the message can display without contacting the sender. A remote picture requires a web request that can reveal your IP address and when you opened the message.</p>
+      <p>To allow a trusted image host, open <strong>Settings → Mail → Images and privacy → Remote images</strong>. Enter the exact image domain, such as <code>images.example.com</code>, and choose <strong>Add domain</strong>. This is the picture’s host, not necessarily the sender’s domain. Downloads may redirect to other sites.</p>
+      <p><strong>Sender photos</strong> on the same page has separate switches for BIMI brand logos, Gravatar and website icons. These external sources are off by default. A familiar logo alone doesn’t prove who sent a message.</p>
+    </section>
+
+    <section id="encryption">
+      <h2>How do I sign or encrypt a message?</h2>
+      <p>A digital signature lets recipients check who signed the message and whether it changed. It doesn’t hide the contents. Encryption protects the body and attachments. Neither is the <a href="compose.html#signatures">sign-off below your name</a>.</p>
+      <ol>
+        <li>Under <strong>Settings → Mail</strong>, open <strong>OpenPGP</strong> or <strong>S/MIME</strong> to set up your personal key or certificate. To encrypt, you’ll also need a usable public key or certificate for every recipient.</li>
+        <li>In the composer, open <strong>Security</strong>. Choose <strong>Sign with OpenPGP</strong> or <strong>Sign with S/MIME</strong> to sign. For confidential mail, choose <strong>Require OpenPGP encryption</strong> or <strong>Require S/MIME encryption</strong>.</li>
+        <li>Review the recipients. Send to blind recipients separately. If a required key or certificate is missing, sending and scheduling are blocked until you resolve the problem.</li>
+      </ol>
+      <p>With OpenPGP, compare fingerprints with contacts through another trusted channel before marking a key verified. Keep sensitive details out of the subject: the subject and addresses remain visible.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="customize.html">Customization →</a></footer>
+</body>
+</html>
