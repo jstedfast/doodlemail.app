@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Doodle Mail</title>
+  <meta name="description" content="How Doodle Mail handles mail and contacts from Google, Microsoft and other providers, and how to revoke access and delete local data.">
+  <link rel="icon" href="img/icon.png" type="image/png">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="docs/docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="index.html"><img src="img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="docs/index.html">Docs</a><a href="terms.html">Terms of Service</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow">Last updated <time datetime="2026-12-27">December 27, 2026</time></p>
+    <h1>Privacy Policy</h1>
+    <p class="lead">Doodle Mail is a desktop email client, not a hosted mailbox. It connects directly to your providers and stores a profile on your computer. The Doodle Mail project doesn’t receive a copy of your mailbox when you connect an account.</p>
+    <p>This policy covers the Doodle Mail desktop app and doodlemail.app. You can use a local archive without signing in. If you connect an account, you can <a href="#delete">remove it and revoke access</a> at any time.</p>
+
+    <section id="accounts">
+      <h2>What the app accesses and why</h2>
+      <p>During setup, Doodle Mail may look up your email domain through Thunderbird’s provider database and DNS to find server settings. These lookups use the domain, not your full email address.</p>
+      <p>Doodle Mail uses your account settings and sign-in credentials to connect to your mail provider. It can sync mail in the background, notify you of new messages, search mail and send messages you queue. It uses contacts for your address book, recipient suggestions and sender photos.</p>
+      <h3>Google accounts</h3>
+      <p>When you add Gmail or Google Workspace, you sign in through Google in your browser. Google issues OAuth tokens so Doodle Mail can connect and renew access without storing your Google password.</p>
+      <ul>
+        <li><strong>Identity:</strong> Doodle Mail uses your Google account’s email address and verification status to confirm which mailbox you’re connecting.</li>
+        <li><strong>Gmail:</strong> Google requires full mail access for IMAP and SMTP. This lets Doodle Mail read and sync messages, headers, attachments, labels and flags, save drafts, send mail, and move or permanently delete messages when you instruct it to. The Gmail API also supplies the addresses you can send from.</li>
+        <li><strong>Google Contacts:</strong> With permission, Doodle Mail uses the People API to sync contact details, photos and groups, and to save changes you make, including additions and deletions.</li>
+        <li><strong>Workspace directory:</strong> With read-only permission, Doodle Mail can look up sender addresses and photos in your organization’s directory. Personal Gmail accounts don’t need this permission.</li>
+      </ul>
+      <p>Contacts and directory permissions aren’t required to use Gmail for mail.</p>
+
+      <h3>Microsoft accounts</h3>
+      <p>For Microsoft 365 (Office 365) and Outlook.com, you sign in through Microsoft in your browser. Doodle Mail uses separate OAuth tokens for Exchange Online and Microsoft Graph so it can renew access without storing your Microsoft password.</p>
+      <ul>
+        <li><strong>Mail:</strong> Doodle Mail uses IMAP to sync folders, messages, attachments and flags, save drafts, and move or delete messages at your request. It uses SMTP to send outgoing mail.</li>
+        <li><strong>Identity:</strong> Doodle Mail reads your Microsoft Graph profile to identify your primary email address and aliases for the From menu. Your organization controls whether you can send from an alias.</li>
+        <li><strong>Contacts and categories:</strong> With permission, Doodle Mail uses Microsoft Graph to sync and edit contacts and personal contact lists. It requests permission to read and change mailbox settings so you can manage Outlook categories and assign them to contacts.</li>
+        <li><strong>Sender photos:</strong> Doodle Mail can look up a sender’s email address in your contacts and, with permission, in your organization’s directory to display a profile photo. Directory access may require administrator approval.</li>
+      </ul>
+
+      <h3>Other IMAP and POP3 accounts</h3>
+      <p>For password-based accounts, Doodle Mail uses your username and password or app password to sign in to the incoming mail server and the SMTP server you configure. It <a href="#storage">protects saved passwords on your computer</a>.</p>
+      <ul>
+        <li><strong>IMAP:</strong> Doodle Mail caches mail locally and synchronizes changes such as moving, flagging or deleting messages with your provider. Those changes can appear on your other devices.</li>
+        <li><strong>POP3:</strong> If you enable downloads, Doodle Mail copies new messages to your local Inbox and leaves the originals on the server. Removing the account doesn’t delete those local copies.</li>
+      </ul>
+    </section>
+
+    <section id="sharing">
+      <h2>When information leaves your computer</h2>
+      <ul>
+        <li><strong>Mail and contacts:</strong> Your provider receives sign-in, sync and server search requests, outgoing mail and changes you make. Recipients receive what you send. Copying mail or contacts to another provider shares that content with the destination you choose.</li>
+        <li><strong>Images and sender photos:</strong> Loading remote images can reveal your IP address, request time and identifiers in the image URL to the host or a redirect destination. Contact and directory lookups may send the sender’s address to your account provider. Optional external sender images are off by default. Gravatar receives a hash of the sender’s address, Google’s website icon service receives the sender’s domain, and brand logo lookups contact DNS and logo hosts. See <a href="docs/privacy.html#images">image controls</a>.</li>
+        <li><strong>Public keys:</strong> If you search a keyserver, it receives your search terms. Publishing a key sends your public certificate and the identities it contains to the keyserver.</li>
+      </ul>
+      <h3>Optional AI features</h3>
+      <p><a href="docs/search.html#semantic">Semantic search</a> downloads MiniLM from Hugging Face when you choose to install it. The model compares your query with cached mail on your computer. Neither your search text nor your mail is sent to the model host. The app doesn’t train the model on your mail.</p>
+      <p><a href="docs/assistants.html">Agent access</a> is separate and off by default. If enabled, local apps can request read-only access. You choose accounts and actions for one request or until the assistant disconnects. Depending on your approval, an app can receive account and folder names, headers, search excerpts, message text or cached conversations. Reading an individual message may download it from your provider. The bridge doesn’t share attachment contents.</p>
+      <aside class="tip"><strong>A local connection doesn’t guarantee local processing.</strong> An assistant may send results to an external AI provider. Review its data handling and retention settings before approving. Permissions can span chats. Use <strong>Settings → AI → Agent access → Disconnect all</strong> to end current grants. This can’t recall information already shared.</aside>
+    </section>
+
+    <section id="limited-use">
+      <h2>Google API data and Limited Use</h2>
+      <p>Doodle Mail’s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements, and the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace User Data and Developer Policy</a>.</p>
+      <p>Doodle Mail uses Google data to provide the user-facing features described here. We don’t sell it, use it for advertising or credit decisions, or use or transfer it to train general-purpose AI models. Connecting a Google account doesn’t give the project’s maintainers access to read your messages.</p>
+    </section>
+
+    <section id="storage">
+      <h2>Storage and protection</h2>
+      <p>Your local profile holds settings, account details, saved credentials, contacts, local mail, cached messages and attachments, drafts, queued mail and search indexes. Doodle Mail uses encrypted connections to Google and Microsoft. It protects saved OAuth credentials and mail passwords with your Windows user account or, on Linux, an encryption key in the desktop keyring. If the keyring is unavailable, Linux uses a key file restricted to your user.</p>
+      <p>Doodle Mail doesn’t encrypt the whole profile. Protect your device and backups with disk encryption. Local diagnostic logs can contain mail details, especially in developer mode. Review them before sharing anything.</p>
+      <p>Optional semantic indexes contain numeric representations of text that can reveal private topics. Entries may remain after a message is deleted. Turning off semantic search pauses indexing but keeps the files. Choose <strong>Settings → Mail → Search → Remove all search indexes</strong> to delete those indexes without deleting mail.</p>
+    </section>
+
+    <section id="delete">
+      <h2>Retention, removal and revocation</h2>
+      <p>Local mail and contacts stay on your device until you delete them. Cached data can be refreshed or removed during synchronization or cache cleanup. Removing access at your provider and deleting local copies are separate steps.</p>
+      <h3>Remove an account from Doodle Mail</h3>
+      <p>In <strong>Settings → Accounts → Your accounts</strong>, choose <strong>Manage → Delete</strong>. This removes the account, saved credentials and synced contacts from Doodle Mail and clears its IMAP cache. Check for any cleanup warnings. It doesn’t delete your account at the provider.</p>
+      <h3>Revoke access with your provider</h3>
+      <ul>
+        <li><strong>Google:</strong> Open <a href="https://myaccount.google.com/connections">Google Account connections</a>, select Doodle Mail or the registration you used, and remove access.</li>
+        <li><strong>Personal Microsoft account, including Outlook.com:</strong> Open <a href="https://account.live.com/consent/Manage">Microsoft account app permissions</a>, select Doodle Mail and choose <strong>Remove these permissions</strong>.</li>
+        <li><strong>Microsoft work or school account:</strong> In <a href="https://myapps.microsoft.com/">My Apps</a>, open the <strong>…</strong> menu for Doodle Mail and choose <strong>Manage your application → Revoke Permissions</strong>. Contact your administrator if the app isn’t listed or your organization granted the permissions.</li>
+        <li><strong>Other providers:</strong> If you created an app password for Doodle Mail, revoke it in your provider’s security settings.</li>
+      </ul>
+      <h3>Remove remaining copies</h3>
+      <p>Revoking access doesn’t erase downloaded copies. Local Folders (including POP downloads), local contacts, exports and backups are separate. To remove the whole local profile, first save anything you need, close Doodle Mail and delete the <a href="docs/privacy.html#backup">profile folder</a>. This removes data for <strong>all accounts</strong> on that profile, including mail that may exist nowhere else. Manage exports, backups and data shared with other services separately.</p>
+    </section>
+
+    <section id="website">
+      <h2>Website and support</h2>
+      <p>GitHub Pages hosts this site and logs visitors’ IP addresses for security. The site stores your theme preference in your browser. The search demos use fictional messages and don’t access your inbox. Downloads and issue reports are hosted by GitHub. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+      <p>For privacy questions or help deleting data, contact the maintainers through <a href="https://github.com/jstedfast/DoodleMail/issues">Doodle Mail’s GitHub Issues</a>. <strong>Issues are public.</strong> Describe the problem in general terms. Don’t post personal information, messages, credentials, logs or profile files.</p>
+      <p>We’ll publish changes to this policy here and update the date above.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← Doodle Mail home</a><a class="link" href="terms.html">Terms of Service →</a></footer>
+</body>
+</html>
