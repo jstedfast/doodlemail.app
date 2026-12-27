@@ -20,7 +20,7 @@ const messages = [
   [1, "Maya Patel", "Snowshoe trail guide", "PDF"]
 ];
 
-const demo = document.querySelector(".demo");
+const demo = document.querySelector("#trail");
 demo.innerHTML = `
   <div class="toolbar">
     <span class="query"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12 12 6 6"/></svg>trail</span>
@@ -139,3 +139,19 @@ reset.onclick = () => {
 demo.querySelector(".filters").onchange = update;
 update();
 demo.hidden = false;
+
+const roof = document.querySelector("#roof");
+if (roof) {
+  const refinements = roof.querySelector("fieldset");
+  const rows = [...roof.querySelectorAll("li")];
+  const updateRoof = () => {
+    const selected = [...refinements.querySelectorAll(":checked")];
+    for (const row of rows)
+      row.hidden = !selected.every(filter => row.classList.contains(filter.value));
+    const count = rows.filter(row => !row.hidden).length;
+    roof.querySelector("output").textContent = count === 1 ? "1 match" : `${count} matches`;
+  };
+  refinements.addEventListener("change", updateRoof);
+  refinements.hidden = false;
+  updateRoof();
+}

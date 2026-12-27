@@ -31,7 +31,7 @@
 
     <section id="partial">
       <h2>Why are my search results incomplete?</h2>
-      <p>IMAP searches can show cached matches before the server finishes. If a server can’t be reached, those results stay available but may be marked partial. <strong>Not cached</strong> means the app doesn’t know a detail yet, not that it’s absent.</p>
+      <p>For <a href="#semantic">semantic searches</a> and <a href="#agents">assistant searches</a>, only mail on this computer is searched. In Keyword mode, IMAP searches can show cached matches before the server finishes. If a server can’t be reached, those results stay available but may be marked partial. <strong>Not cached</strong> means the app doesn’t know a detail yet, not that it’s absent.</p>
       <ol>
         <li>Once you’re back online, open the <strong>View</strong> tab next to <strong>Home</strong> at the top of the window. Click <strong>Sync</strong> on the toolbar to rerun the current search.</li>
         <li>If you need to sign in again, switch from <strong>Refine results</strong> to <strong>Folders</strong> on the left. Select the affected account’s <strong>Inbox</strong>, not <strong>Unified Inbox</strong> or <strong>Local Folders</strong>. This makes <strong>Reconnect…</strong> available on the <strong>View</strong> tab.</li>
@@ -44,6 +44,20 @@
         <li>Choose <strong>Clear all</strong> in Refine results and <strong>Filter → All</strong> above the list. These are separate controls.</li>
         <li>For better coverage before going offline, enable <strong>Settings → Mail → Search → Offline search</strong>. This can cache small IMAP messages after sync, not the entire mailbox.</li>
       </ul>
+    </section>
+
+    <section id="semantic">
+      <h2>Why is semantic search slow or missing a result?</h2>
+      <p>Check <strong>Settings → Mail → Search</strong>. Downloading MiniLM in Settings doesn’t <a href="search.html#semantic">enable semantic search</a> by itself. Look for the sparkle in the search box. Short queries can still default to Keyword.</p>
+      <p>Check progress and disk usage under each account. Indexing runs in the background and resumes after a restart. You can search right away, but the first search may take longer. Unchecked accounts are still searchable without a saved index. <strong>Automatically index newly added accounts</strong> doesn’t change existing selections.</p>
+      <p>Semantic search shows up to 20 closest matches. It uses subjects, previews and locally available message text, not attachment contents. Indexing doesn’t download missing mail. Check the search scope, remove unwanted filters or try a sender or subject in Keyword mode.</p>
+    </section>
+
+    <section id="agents">
+      <h2>Why can’t my assistant connect, or why does it keep asking?</h2>
+      <p>Open <strong>Settings → AI → Agent access</strong>. Make sure access is on. Use the refresh icon if you just installed an assistant, or <strong>Repair</strong> if you moved Doodle Mail. <strong>Configured</strong> means setup is present, not that the assistant is connected or authorized. Close Settings, leave Doodle Mail running and restart the local assistant.</p>
+      <p>Each connection needs approval. Searching and reading are separate actions. To approve both together, choose <a href="assistants.html#permissions">connection permissions</a> and include individual reads when approving the search. Another account, action or connection can still trigger a prompt.</p>
+      <p>Missing a result? Check that you approved the right account. Assistant searches use cached mail only. To change the account selection, <a href="assistants.html#disconnect">disconnect all assistants</a> and start a new connection.</p>
     </section>
 
     <section id="outbox">
@@ -64,6 +78,6 @@
       <p>Use fictional examples. Remove names, addresses, subjects and message contents from screenshots. Never post credentials, raw logs or profile files.</p>
     </section>
   </main>
-  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="getting-started.html">Getting started →</a></footer>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="assistants.html">AI assistants →</a></footer>
 </body>
 </html>

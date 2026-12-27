@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Doodle Mail — Find the email you half remember</title>
-  <meta name="description" content="An open-source desktop email client for Windows and Linux. Search across accounts and narrow results by sender, date, attachment and more.">
+  <meta name="description" content="Open-source email for Windows and Linux. Search across accounts by keyword or meaning, right on your computer. Connect an AI assistant only if you choose.">
   <meta property="og:title" content="Doodle Mail">
   <meta property="og:description" content="Find the email you half remember. Open-source desktop email for Windows and Linux.">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <header class="wrap">
     <a class="brand" href="#top"><img src="img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
     <nav aria-label="Main">
-      <a href="#search">Search demo</a>
+      <a href="#search">Search demos</a>
       <a href="#features">Features</a>
       <a href="#screenshots">Screenshots</a>
       <a href="docs/index.html">Docs</a>
@@ -34,10 +34,10 @@
       <div>
         <p class="eyebrow">Open-source desktop email</p>
         <h1>Find the email you<br><em>half remember.</em></h1>
-        <p class="lead">You remember who sent it. Maybe the month. Definitely a PDF. Doodle Mail helps you put the clues together, even across accounts.</p>
+        <p class="lead">You remember who sent it. Maybe the month. Definitely a PDF. Combine those clues across accounts, or <a href="#meaning">describe what the email was about</a>.</p>
         <div class="actions">
           <a class="button" href="#download">Get Doodle Mail <span aria-hidden="true">↓</span></a>
-          <a class="link" href="#search">Try the search demo <span aria-hidden="true">↘</span></a>
+          <a class="link" href="#search">Try the search demos <span aria-hidden="true">↘</span></a>
         </div>
         <p class="fine">For Windows and Linux · Free under the GPLv3</p>
         <p class="fine"><a class="link" href="https://github.com/sponsors/jstedfast"><span aria-hidden="true">♥</span> Sponsor the project on GitHub</a></p>
@@ -69,9 +69,37 @@
         <p class="eyebrow">Try it here</p>
         <h2>Which trail map was it?</h2>
         <p class="lead">Start with “trail”. Pick a month, a sender or an attachment type to find Maya’s October PDF.</p>
-        <div class="demo" hidden></div>
+        <div class="demo" id="trail" hidden></div>
         <noscript><p>Enable JavaScript to try the interactive example.</p></noscript>
         <p class="note">A simplified example with fictional messages. <a class="link" href="docs/search.html">Read the search guide →</a></p>
+
+        <div id="meaning">
+          <div>
+            <p class="eyebrow">Search by meaning</p>
+            <h2>What if nobody wrote “leaky roof”?</h2>
+            <p class="lead">You remember the leak. Alex called it “replacing damaged shingles.” Semantic search connects the two.</p>
+            <p>Find Alex’s estimate by narrowing the results to last month, then to Alex.</p>
+            <p class="note">These fictional matches are preselected. The demo doesn’t download a model or access your mail.</p>
+            <a class="link" href="docs/search.html#semantic">Try it in Doodle Mail →</a>
+          </div>
+          <div class="demo" id="roof">
+            <div class="toolbar">
+              <span class="query"><strong>✦ Semantic</strong> repairing a leaky roof</span>
+              <output aria-live="polite"></output>
+            </div>
+            <fieldset hidden>
+              <legend>Refine your search</legend>
+              <label><input type="checkbox" value="last-month"> Only from last month</label>
+              <label><input type="checkbox" value="alex"> Only from Alex</label>
+            </fieldset>
+            <ul aria-label="Sample semantic matches">
+              <li class="last-month"><strong>Contractor availability next Tuesday</strong>Sam Rivera · Last month</li>
+              <li class="alex"><strong>Photos from the inspection</strong>Alex Chen · This month</li>
+              <li class="last-month"><strong>Water damage in the upstairs bedroom</strong>Maya Patel · Last month</li>
+              <li class="last-month alex"><strong>Estimate for replacing damaged shingles</strong>Alex Chen · Last month</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -92,6 +120,17 @@
           <p>Compose in rich or plain text, choose a signature for each account and schedule delivery. Sign and encrypt mail with OpenPGP or S/MIME.</p>
         </article>
       </div>
+      <div class="columns optional">
+        <article>
+          <h3><a href="docs/search.html#semantic">Search by meaning →</a></h3>
+          <p>Find messages even when the words don’t match. Optional semantic search runs on your computer, with no AI account, subscription or cloud service required.</p>
+        </article>
+        <article>
+          <h3><a href="docs/assistants.html">Ask your AI assistant →</a></h3>
+          <p>Let GitHub Copilot, Claude or ChatGPT find and read mail. You choose the accounts and actions to approve. Your assistant may send results to its provider.</p>
+        </article>
+      </div>
+      <p class="note">Both features are off by default. Use either, both or neither.</p>
     </section>
 
     <section class="wrap" id="screenshots">
@@ -109,6 +148,14 @@
         <a href="img/people.png">
           <img src="img/people.png" width="1296" height="810" loading="lazy" alt="Contact list with starred favorites and Maya’s contact details open">
           <span>Contacts and favorites</span>
+        </a>
+        <a href="img/semantic.png">
+          <img src="img/semantic.png" width="1296" height="810" loading="lazy" alt="Semantic results for repairing a leaky roof, with last month applied as a date filter">
+          <span>Search by meaning</span>
+        </a>
+        <a href="img/agents.png">
+          <img src="img/agents.png" width="1296" height="810" loading="lazy" alt="Agent access settings with individual setup buttons for AI assistants and a Disconnect all button">
+          <span>AI assistant setup</span>
         </a>
       </div>
       <dialog id="preview" aria-labelledby="preview-title">
