@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Scout — Doodle Mail</title>
+  <meta name="description" content="Set up Doodle Mail’s optional assistant with a local server or cloud provider. Ask about cached mail, check sources, summarize conversations and draft replies.">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../index.html"><img src="../img/icon.png" width="46" height="46" alt="">Doodle Mail</a>
+    <nav aria-label="Main"><a href="index.html">All guides</a><a class="button" href="../index.html#download">Download</a></nav>
+  </header>
+  <main class="guide wrap">
+    <p class="eyebrow"><a href="index.html">Documentation</a> / 10</p>
+    <h1>Ask Scout</h1>
+    <p class="lead">“When can Alex start on the roof?” Ask Doodle Mail’s built-in assistant, check the original estimate and draft a reply without leaving your inbox.</p>
+    <aside class="tip">Scout is off by default. You don’t need <a href="search.html#semantic">MiniLM</a> or <a href="assistants.html">external agent access</a> to use it. Before sharing mail, check <a href="privacy.html#ai">what your provider receives</a>.</aside>
+
+    <section id="setup">
+      <h2>How do I set up Scout?</h2>
+      <p>Click the dog portrait on the mail toolbar and choose <strong>Set up Scout</strong>, or open <strong>Settings → AI → Scout</strong>. Choose an <strong>AI provider</strong> and review its privacy notice.</p>
+      <ul>
+        <li><strong>Local server:</strong> Start Ollama or LM Studio on this computer with a downloaded chat model. Choose the matching provider and <strong>List models</strong>. For another port or server, choose <strong>Custom (OpenAI-compatible)</strong> and enter a loopback address such as <code>http://localhost:8080/v1</code>.</li>
+        <li><strong>GitHub Copilot:</strong> Choose <strong>Connect</strong> and check the GitHub account. Scout uses an existing Copilot sign-in. Some builds omit this option.</li>
+        <li><strong>ChatGPT:</strong> Choose <strong>Continue with ChatGPT</strong>. Sign in through your browser and grant access to your eligible ChatGPT plan.</li>
+        <li><strong>Claude:</strong> Enter a Claude Console API key and choose <strong>List models</strong>. This uses Anthropic API billing, not a Claude chat subscription.</li>
+      </ul>
+      <p>Choose a chat model and <strong>Save</strong>. Listing models sends no mail or prompt. <strong>Test connection</strong> asks for “OK” without mail. Tests and requests may count toward plan limits or incur charges.</p>
+      <p>Scout won’t switch providers automatically. A local server can still forward requests to the cloud. For on-device processing, check where your model runs. See the <a href="https://github.com/jstedfast/DoodleMail/blob/master/docs/scout.md">provider setup instructions</a> or <a href="troubleshooting.html#scout">troubleshoot a connection</a>.</p>
+    </section>
+
+    <section id="chat">
+      <h2>How do I ask about my mail?</h2>
+      <p>Click the dog portrait. Choose a <strong>Context</strong> before sending the first question. <strong>General chat</strong> includes only your prompts and Scout’s replies, not your mailbox.</p>
+      <ul>
+        <li><strong>This email:</strong> Open a message and ask “What do I need to do by Friday?”</li>
+        <li><strong>This conversation:</strong> Select a thread and ask “What did we agree on?” Scout uses cached replies, including folded ones.</li>
+        <li><strong>My mail:</strong> Start in <strong>Current folder</strong> or choose <strong>Subfolders</strong>, <strong>Current account</strong> or <strong>All accounts</strong>. Ask “When can Alex start on the roof?” Scout searches cached mail independently of the search box.</li>
+      </ul>
+      <p>Press <kbd>Enter</kbd> to send or <kbd>Shift+Enter</kbd> for a new line. In <strong>My mail</strong>, open <strong>Search details</strong> to check the scope and filters. Choose a numbered source to read the original without losing your chat. Opening a source can switch folders and clear the message list’s filters.</p>
+      <p>Try a follow-up like “When do I need to confirm?” Scout uses the same excerpts. To search again, change scope or include newly cached messages, choose <strong>New chat</strong>. Closing Scout ends a mail chat.</p>
+      <a href="../img/scout-chat.png"><img class="example panel" src="../img/scout-chat.png" loading="lazy" width="860" height="1020" alt="Scout cites the same roof estimate for the Tuesday start time and the Friday confirmation deadline"></a>
+    </section>
+
+    <section id="summary">
+      <h2>Can I summarize a whole conversation?</h2>
+      <p>Yes. Select a conversation and choose <strong>Summarize this conversation...</strong> below the subject. Scout uses cached text from up to the 20 most recent messages. If some text is missing or shortened, check the count below the summary. The numbered buttons open the messages Scout used.</p>
+      <p>For just one reply, expand the thread in the message list, select that message and choose <strong>Summarize this message...</strong>. Opening mail alone never requests a summary.</p>
+      <p>Either action shares up to 6,000 characters of mail text in total with your provider, without headers, attachments, images or chat history. Scout skips encrypted mail.</p>
+      <a href="../img/scout-summary.png"><img class="example" src="../img/scout-summary.png" loading="lazy" width="704" height="440" alt="A conversation summary with three source buttons and Ask Scout for follow-up questions"></a>
+      <p>Choose <strong>Summary</strong> to collapse or reopen the result without another request. Choose <strong>Ask Scout</strong> to follow up using the same text. Check dates and commitments against the originals before you <a href="compose.html#scout">ask Scout to help you reply</a>.</p>
+    </section>
+
+    <section id="off">
+      <h2>How do I turn Scout off?</h2>
+      <p>Choose <strong>Settings → AI → Scout → None</strong> and save. This doesn’t stop a local server, sign you out of your provider or change external agent permissions. See <a href="../privacy.html#scout">Scout data and sign-out controls</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="getting-started.html">Getting started →</a></footer>
+</body>
+</html>

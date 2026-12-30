@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Doodle Mail — Find the email you half remember</title>
-  <meta name="description" content="Open-source email for Windows and Linux. Search across accounts by keyword or meaning, right on your computer. Connect an AI assistant only if you choose.">
+  <meta name="description" content="Open-source email for Windows and Linux. Search by keyword or meaning on your computer. Ask Scout to summarize a conversation or help you reply.">
   <meta property="og:title" content="Doodle Mail">
   <meta property="og:description" content="Find the email you half remember. Open-source desktop email for Windows and Linux.">
   <meta property="og:type" content="website">
@@ -109,7 +109,7 @@
       <div class="columns">
         <article>
           <h3>One inbox, many accounts</h3>
-          <p>Bring IMAP and POP3 accounts together in a unified inbox. Keep local archives alongside your mail and follow conversations across folders.</p>
+          <p>Bring IMAP and POP3 accounts together in a unified inbox. File POP3 mail with <a href="docs/organize.html#rules">local rules</a> and <a href="docs/organize.html#junk">train the junk filter</a> by labeling messages.</p>
         </article>
         <article>
           <h3>Search your way</h3>
@@ -120,22 +120,26 @@
           <p>Compose in rich or plain text, choose a signature for each account and schedule delivery. Sign and encrypt mail with OpenPGP or S/MIME.</p>
         </article>
       </div>
-      <div class="columns optional">
+      <div class="columns">
         <article>
           <h3><a href="docs/search.html#semantic">Search by meaning →</a></h3>
           <p>Find messages even when the words don’t match. Optional semantic search runs on your computer, with no AI account, subscription or cloud service required.</p>
         </article>
         <article>
-          <h3><a href="docs/assistants.html">Ask your AI assistant →</a></h3>
-          <p>Let GitHub Copilot, Claude or ChatGPT find and read mail. You choose the accounts and actions to approve. Your assistant may send results to its provider.</p>
+          <h3><a href="docs/scout.html">Ask Scout →</a></h3>
+          <p>Doodle Mail’s built-in assistant can answer questions about cached mail, summarize a thread and suggest a reply. You choose a local server or a cloud provider.</p>
+        </article>
+        <article>
+          <h3><a href="docs/assistants.html">Connect external agents →</a></h3>
+          <p>Use an app like Claude Desktop or GitHub Copilot to search and read mail through MCP. You approve the accounts and actions. The app may share results with its provider.</p>
         </article>
       </div>
-      <p class="note">Both features are off by default. Use either, both or neither.</p>
+      <p class="note">All three AI features are independent and off by default. <a href="docs/privacy.html#ai">What stays on my computer?</a></p>
     </section>
 
     <section class="wrap" id="screenshots">
       <h2>Screenshots</h2>
-      <p class="lead">Select a screenshot to enlarge it. The messages and contacts are fictional.</p>
+      <p class="lead">Select a screenshot to enlarge it. The messages and contacts are fictional, and the Scout responses are simulated.</p>
       <div class="gallery">
         <a href="img/inbox.png">
           <img src="img/inbox.png" width="1296" height="810" loading="lazy" alt="Folders, inbox and an open message from Maya Patel side by side in light mode">
@@ -154,8 +158,24 @@
           <span>Search by meaning</span>
         </a>
         <a href="img/agents.png">
-          <img src="img/agents.png" width="1296" height="810" loading="lazy" alt="Agent access settings with individual setup buttons for AI assistants and a Disconnect all button">
-          <span>AI assistant setup</span>
+          <img src="img/agents.png" width="1728" height="1092" loading="lazy" alt="External agent setup with separate actions for Claude Desktop and Claude Code">
+          <span>External agent setup</span>
+        </a>
+        <a href="img/scout-summary.png">
+          <img src="img/scout-summary.png" width="704" height="440" loading="lazy" alt="Scout summarizes a roof estimate and shows three numbered sources and an Ask Scout button">
+          <span>Conversation summary</span>
+        </a>
+        <a href="img/scout-context.png">
+          <img src="img/scout-context.png" width="860" height="1020" loading="lazy" alt="Scout’s four chat contexts with My mail selected and the scope set to Current folder">
+          <span>Choose what Scout can use</span>
+        </a>
+        <a href="img/scout-chat.png">
+          <img src="img/scout-chat.png" width="860" height="1020" loading="lazy" alt="Scout answers two questions about the start date and confirmation deadline, linking to the roof repair estimate">
+          <span>Ask Scout about your mail</span>
+        </a>
+        <a href="img/scout-reply.png">
+          <img src="img/scout-reply.png" width="406" height="386" loading="lazy" alt="Help me reply shows a suggested confirmation with controls to revise or insert it">
+          <span>Draft a reply with Scout</span>
         </a>
       </div>
       <dialog id="preview" aria-labelledby="preview-title">

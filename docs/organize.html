@@ -24,6 +24,29 @@
       <p>Check the source on a row to see where the message lives. Marking it read, flagging it, archiving it or deleting it affects the original mailbox. Searching <strong>Current folder</strong> here searches just these inboxes.</p>
     </section>
 
+    <section id="rules">
+      <h2>How do I file incoming POP3 mail automatically?</h2>
+      <p>By default, Doodle Mail downloads POP3 mail at startup and every five minutes while it’s open. The first download includes all messages still on the server. Originals stay there. To download only on demand, turn off <strong>Automatically download new messages</strong> in the account’s settings and use <strong>Download new messages now</strong> when reconnecting.</p>
+      <ol>
+        <li>In <strong>Settings → Mail → Rules</strong>, choose a receiving account or <strong>All POP3 accounts</strong>, then <strong>Add rule</strong>.</li>
+        <li>Choose <strong>Receiving new mail</strong>. For example, match a sender and the word “invoice” in the subject, move the message to a local Receipts folder and flag it.</li>
+        <li>Choose <strong>Test rule</strong> to preview that rule without changing mail. Save it. Scheduled and on-demand downloads use the same rules.</li>
+      </ol>
+      <p>Rules run from top to bottom. The last matching move wins unless an earlier rule stops processing. Unfiltered mail arrives unread in the local Inbox. Choose <strong>Why was this message moved?</strong> on a local message to see what happened.</p>
+      <p>Saving a rule won’t refile existing messages. To process past downloads, enable <strong>Run manually</strong>, choose <strong>Run now</strong> and preview a local folder. Review the matches before choosing <strong>Apply selected</strong>. Imports and older messages without a recorded receiving account are skipped.</p>
+    </section>
+
+    <section id="junk">
+      <h2>How do I train the junk filter?</h2>
+      <p>The Bayesian junk filter learns on this computer. POP3 accounts share the training, but you turn filtering on separately for each account.</p>
+      <ol>
+        <li>Right-click known spam in a local folder and choose <strong>Report junk</strong>. This moves it to Junk Mail.</li>
+        <li>Choose <strong>Not junk</strong> on legitimate local messages. This returns messages from Junk Mail to Inbox and leaves other messages in place. Start with at least three different examples of each kind.</li>
+        <li>In <strong>Settings → Mail → Junk email</strong>, select the account, enable <strong>Filter new mail for this POP3 account</strong> and save.</li>
+      </ol>
+      <p>Correct mistakes with the opposite label. Moving mail by hand or running rules doesn’t train the filter. By default, blocked senders and high-confidence junk go to Junk Mail without alerts or ordinary rules. Enable <strong>Run rules on junk</strong> if rules should be able to change that destination.</p>
+    </section>
+
     <section id="folders">
       <h2>How do I file a group of messages?</h2>
       <ol>

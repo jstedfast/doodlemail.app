@@ -26,12 +26,12 @@
         <li>If you need to sign in again, click <strong>Reconnect…</strong> beside <strong>Sync</strong>, then <strong>Connect</strong> in the account window. Follow any browser prompts. For a new account, check the <a href="getting-started.html#providers">provider requirements</a>.</li>
         <li>For manual setup, compare <strong>Settings → Accounts → Your accounts → Manage → Advanced settings</strong> with your provider’s server names, ports and connection settings.</li>
       </ol>
-      <p>Using POP3? Check that <strong>Download new messages to Local Inbox</strong> is enabled for the account, then look in <strong>Local Folders → Inbox</strong>.</p>
+      <p>Using POP3? Check <strong>Automatically download new messages</strong> under <strong>Settings → Accounts → Your accounts → Manage</strong>. Check the local Inbox, Junk Mail and any destinations in your <a href="organize.html#rules">delivery rules</a>. Choose <strong>Settings → Mail → Rules → View log</strong> to see where mail went.</p>
     </section>
 
     <section id="partial">
       <h2>Why are my search results incomplete?</h2>
-      <p>For <a href="#semantic">semantic searches</a> and <a href="#agents">assistant searches</a>, only mail on this computer is searched. In Keyword mode, IMAP searches can show cached matches before the server finishes. If a server can’t be reached, those results stay available but may be marked partial. <strong>Not cached</strong> means the app doesn’t know a detail yet, not that it’s absent.</p>
+      <p><a href="#semantic">Semantic search</a>, <a href="#scout">Scout</a> and <a href="#agents">external agents</a> search only mail on this computer. In Keyword mode, IMAP searches can show cached matches before the server finishes. If a server can’t be reached, those results stay available but may be marked partial. <strong>Not cached</strong> means the app doesn’t know a detail yet, not that it’s absent.</p>
       <ol>
         <li>Once you’re back online, open the <strong>View</strong> tab next to <strong>Home</strong> at the top of the window. Click <strong>Sync</strong> on the toolbar to rerun the current search.</li>
         <li>If you need to sign in again, switch from <strong>Refine results</strong> to <strong>Folders</strong> on the left. Select the affected account’s <strong>Inbox</strong>, not <strong>Unified Inbox</strong> or <strong>Local Folders</strong>. This makes <strong>Reconnect…</strong> available on the <strong>View</strong> tab.</li>
@@ -42,7 +42,7 @@
       <ul>
         <li>Check the menu left of the search box. <strong>All accounts</strong> covers more than Unified Inbox. Broader searches skip Outbox and leave out Junk and Trash unless you choose <strong>Include Junk and Trash</strong>.</li>
         <li>Choose <strong>Clear all</strong> in Refine results and <strong>Filter → All</strong> above the list. These are separate controls.</li>
-        <li>For better coverage before going offline, enable <strong>Settings → Mail → Search → Offline search</strong>. This can cache small IMAP messages after sync, not the entire mailbox.</li>
+        <li>For better coverage before going offline, open <strong>Settings → Mail → Search → Offline search</strong> and enable <strong>Download small IMAP messages in the background</strong>. This can cache small IMAP messages after sync, not the entire mailbox.</li>
       </ul>
     </section>
 
@@ -53,9 +53,20 @@
       <p>Semantic search shows up to 20 closest matches. It uses subjects, previews and locally available message text, not attachment contents. Indexing doesn’t download missing mail. Check the search scope, remove unwanted filters or try a sender or subject in Keyword mode.</p>
     </section>
 
+    <section id="scout">
+      <h2>Why can’t Scout connect or find a message?</h2>
+      <p>Open <a href="scout.html#setup">Settings → AI → Scout</a>. Check the provider, account and selected chat model. <strong>Test connection</strong> sends a short prompt without mail. Scout won’t switch providers if a model is unavailable.</p>
+      <ul>
+        <li><strong>Local server:</strong> Check that the server is running on this computer, a chat model is loaded and the port is correct. A custom URL should end in <code>/v1</code>, not <code>/v1/models</code>. A MiniLM search model can’t answer chat questions.</li>
+        <li><strong>Cloud provider:</strong> Check your Copilot sign-in, ChatGPT plan access or Claude API key and available credit. Refresh the model list and save the selection. Connecting an external agent won’t set up Scout.</li>
+        <li><strong>Missing mail:</strong> Start a <strong>New chat</strong> and choose <strong>My mail</strong> instead of General chat. Check the scope and <strong>Search details</strong>. IMAP search needs a cached original, not just a preview. Open the message while online, then start a new chat to search again. Follow-ups reuse the original sources.</li>
+        <li><strong>Incomplete conversation:</strong> Open missing replies to cache them, then reselect the conversation. Scout uses up to 20 recent messages and 6,000 characters in total. It skips encrypted mail and attachments.</li>
+      </ul>
+    </section>
+
     <section id="agents">
-      <h2>Why can’t my assistant connect, or why does it keep asking?</h2>
-      <p>Open <strong>Settings → AI → Agent access</strong>. Make sure access is on. Use the refresh icon if you just installed an assistant, or <strong>Repair</strong> if you moved Doodle Mail. <strong>Configured</strong> means setup is present, not that the assistant is connected or authorized. Close Settings, leave Doodle Mail running and restart the local assistant.</p>
+      <h2>Why does my external agent keep asking for access?</h2>
+      <p>Open <strong>Settings → AI → External agents</strong>. Make sure access is on. Use the refresh icon if you just installed an assistant, or <strong>Repair</strong> if you moved Doodle Mail. <strong>Configured</strong> means setup is present, not that the assistant is connected or authorized. Close Settings, leave Doodle Mail running and restart the local assistant.</p>
       <p>Each connection needs approval. Searching and reading are separate actions. To approve both together, choose <a href="assistants.html#permissions">connection permissions</a> and include individual reads when approving the search. Another account, action or connection can still trigger a prompt.</p>
       <p>Missing a result? Check that you approved the right account. Assistant searches use cached mail only. To change the account selection, <a href="assistants.html#disconnect">disconnect all assistants</a> and start a new connection.</p>
     </section>
@@ -78,6 +89,6 @@
       <p>Use fictional examples. Remove names, addresses, subjects and message contents from screenshots. Never post credentials, raw logs or profile files.</p>
     </section>
   </main>
-  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="assistants.html">AI assistants →</a></footer>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="assistants.html">External agents →</a></footer>
 </body>
 </html>

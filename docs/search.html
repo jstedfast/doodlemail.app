@@ -55,16 +55,23 @@
       <p>Prefer a form? Choose the <strong>Search options</strong> sliders at the right of the box. <strong>Advanced options</strong> lets you group rules and preview the query. See the <a href="https://github.com/jstedfast/DoodleMail/blob/master/docs/search.md">full search syntax reference</a> for more examples.</p>
     </section>
 
+    <section id="conversation">
+      <h2>How do I find the rest of a conversation?</h2>
+      <p>Select a result and choose <strong>Show conversation</strong> in the reading pane. <strong>Match</strong> marks messages that met your search criteria. <strong>Context</strong> marks other replies in the same account and search scope. Choose a scope that includes Sent to see your own replies.</p>
+      <p>To put the whole conversation in the results, try <code>thread:(from:maya ext:pdf)</code>. This finds every message in a conversation where Maya sent a PDF. In contrast, <code>thread:(from:maya) ext:pdf</code> finds only messages with PDFs, from anyone in a conversation Maya joined.</p>
+    </section>
+
     <section id="semantic">
       <h2>How do I search by meaning?</h2>
       <p>Try <code>repairing a leaky roof</code>. A message about replacing damaged shingles can turn up even if it doesn’t use those words. <a href="../index.html#meaning">Try the example</a> without installing anything.</p>
-      <p>Semantic search is optional and works best in English. It uses a small model called MiniLM on your computer. You don’t need an AI account, subscription or <a href="assistants.html">connected assistant</a>.</p>
+      <p>Semantic search is optional and works best in English. It uses a small model called MiniLM on your computer. You don’t need an AI account, subscription, <a href="scout.html">Scout</a> or an <a href="assistants.html">external agent</a>.</p>
       <ol>
-        <li>In <strong>Settings → AI → Models</strong>, choose <strong>Download MiniLM</strong> (about 23 MB from Hugging Face). Downloading the model here doesn’t turn on search.</li>
+        <li>In <strong>Settings → AI → Search model</strong>, choose <strong>Download MiniLM</strong> (about 23 MB from Hugging Face). Downloading the model here doesn’t turn on search.</li>
         <li>Open <strong>Settings → Mail → Search</strong>. Check <strong>Enable semantic search</strong>, choose which accounts to index and save. If you chose <strong>Download and enable</strong> during setup, you can skip both steps.</li>
         <li>Choose where to search, type your description and press <kbd>Enter</kbd>. A sparkle labeled <strong>Semantic</strong> means Doodle Mail will rank up to 20 closest matches from mail already on this computer.</li>
       </ol>
       <p>In <strong>Auto</strong>, descriptions usually trigger semantic search. Short queries, quoted phrases like <code>"leaky roof"</code> and operators like <code>subject:roof</code> default to keyword search. Click the magnifying glass or sparkle to choose <strong>Auto</strong>, <strong>Semantic</strong> or <strong>Keyword</strong>, or press <kbd>Ctrl+Shift+S</kbd> in the box to cycle through them. A lock keeps your choice until you clear the box or return to Auto.</p>
+      <p>Use <code>semantic:</code> in either search syntax to choose the topic explicitly. Try <code>semantic:vacation</code> for a single word or <code>from:alex semantic:"repairing a leaky roof"</code> to combine a sender filter with a topic. Use one <code>semantic:</code> outside groups and negation. It overrides the mode picker and works in <a href="#save">saved searches</a>.</p>
       <h3>Start with a clue, then narrow it down</h3>
       <p>Try <code>emails last month about repairing a leaky roof</code>. Doodle Mail filters by date first, then ranks messages by topic. You can also put clues like <code>unread</code>, <code>from Alex</code> or <code>with attachments</code> before the topic.</p>
       <a href="../img/semantic.png"><img class="example" src="../img/semantic.png" loading="lazy" width="1296" height="810" alt="The last month filter and the topic repairing a leaky roof above six related messages"></a>

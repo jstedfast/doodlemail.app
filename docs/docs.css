@@ -35,6 +35,7 @@ footer { border-top: 1px solid var(--rule); }
 kbd { border: 1px solid var(--rule); white-space: nowrap; }
 .guide .demo { margin-top: 1rem; }
 .example { display: block; width: 100%; height: auto; margin: 1.3rem 0; border: 1px solid var(--rule); border-radius: .7rem; }
+.example.panel { max-width: 406px; margin-inline: auto; }
 #hint:not(:empty) { min-height: calc(2lh + 2rem); margin-bottom: .8rem; font-weight: 600; }
 @media (max-width: 700px) {
   .topics { grid-template-columns: 1fr; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI assistants — Doodle Mail</title>
+  <title>External agents — Doodle Mail</title>
   <meta name="description" content="Connect a local MCP assistant to Doodle Mail, choose accounts and read-only permissions, and disconnect when you’re done.">
   <link rel="icon" href="../img/icon.png" type="image/png">
   <script src="../theme.js"></script>
@@ -17,23 +17,25 @@
   </header>
   <main class="guide wrap">
     <p class="eyebrow"><a href="index.html">Documentation</a> / 09</p>
-    <h1>AI assistants</h1>
-    <p class="lead">Ask an assistant on your computer to find a message, summarize a conversation or open an email in Doodle Mail. Access is optional, read-only and off by default.</p>
+    <h1>External agents</h1>
+    <p class="lead">Ask another app on your computer to find a message, summarize a conversation or open an email in Doodle Mail. Access is optional, read-only and off by default.</p>
+    <p>Want to ask questions inside Doodle Mail? <a href="scout.html">Set up Scout</a> instead. Scout doesn’t need external agent access.</p>
     <aside class="tip"><strong>Your assistant may send results to its AI provider.</strong> If you just want to describe a message without sharing it, use <a href="search.html#semantic">local semantic search</a> instead.</aside>
 
     <section id="connect">
-      <h2>How do I connect an assistant?</h2>
+      <h2>How do I connect an external agent?</h2>
       <ol>
-        <li>Open <strong>Settings → AI → Agent access</strong>. Check <strong>Allow local apps to request read-only access to your mail</strong>.</li>
+        <li>Open <strong>Settings → AI → External agents</strong>. Check <strong>Allow local apps to request read-only access to your mail</strong>.</li>
         <li>Under <strong>AI assistants</strong>, choose <strong>Connect</strong> beside the app. Review the command and the profile it will change. For Claude Desktop on Windows, choose <strong>Open in Claude</strong> and approve the extension there.</li>
         <li>Close Settings, leave Doodle Mail running and restart your assistant. You can configure more than one. None can read mail until you approve a request.</li>
       </ol>
-      <a href="../img/agents.png"><img class="example" src="../img/agents.png" loading="lazy" width="1296" height="810" alt="Agent access settings on Windows showing setup actions for four assistants"></a>
+      <a href="../img/agents.png"><img class="example" src="../img/agents.png" loading="lazy" width="1728" height="1092" alt="External agent setup on Windows with separate actions for Claude Desktop and Claude Code"></a>
       <h3>Which apps can I use?</h3>
       <ul>
         <li><strong>GitHub Copilot</strong> desktop, CLI and VS Code sessions using the same local Copilot profile share one setup. This isn’t Microsoft 365 Copilot.</li>
         <li><strong>ChatGPT Desktop</strong> and <strong>OpenAI Codex</strong> share a local Codex profile.</li>
-        <li><strong>Google Antigravity</strong> uses its global profile. <strong>Claude Desktop</strong> manages its own extension on Windows.</li>
+        <li><strong>Claude Code</strong> has its own <strong>Connect</strong> button on Windows and Linux. It registers Doodle Mail for your user across all projects. Restart Claude Code and check <code>/mcp</code>. <strong>Claude Desktop</strong> uses a separate extension on Windows.</li>
+        <li><strong>Google Antigravity</strong> uses its global profile.</li>
       </ul>
       <p>For another app that supports local Model Context Protocol (MCP) servers, open <strong>Other apps and manual setup → Copy command</strong>. Use that executable as a <strong>stdio</strong> server with no arguments. Web and cloud sessions can’t start this local connection.</p>
     </section>
@@ -64,10 +66,10 @@
 
     <section id="disconnect">
       <h2>How do I stop access?</h2>
-      <p>In <strong>Settings → AI → Agent access → Active connections</strong>, choose <strong>Disconnect all</strong> to end current permissions. Turn off access to stop new requests too. Neither can take back <a href="privacy.html#ai">data already shared</a>.</p>
+      <p>In <strong>Settings → AI → External agents → Active connections</strong>, choose <strong>Disconnect all</strong> to end current permissions. Turn off access to stop new requests too. Neither can take back <a href="privacy.html#ai">data already shared</a>.</p>
       <p><strong>Remove</strong> takes Doodle Mail out of a shared assistant profile, but doesn’t end active connections. Manage Claude’s extension in Claude. For connection problems or repeated prompts, see <a href="troubleshooting.html#agents">assistant troubleshooting</a>.</p>
     </section>
   </main>
-  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="getting-started.html">Getting started →</a></footer>
+  <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="scout.html">Ask Scout →</a></footer>
 </body>
 </html>

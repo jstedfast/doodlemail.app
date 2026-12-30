@@ -36,7 +36,7 @@
       <ul>
         <li><strong>Gmail and Google Workspace:</strong> If Google sign-in isn’t configured yet, <a href="gmail.html">register Doodle Mail with Google</a> and save <code>gmail_secret.json</code> before adding the account.</li>
         <li><strong>Microsoft 365 and Outlook.com:</strong> Choose <strong>Microsoft 365</strong> and sign in through your browser. Your organization must allow IMAP access and SMTP AUTH for sending.</li>
-        <li><strong>Other mail provider:</strong> Choose IMAP to work with your server’s folders, or POP3 to download messages to the local Inbox. Both use SMTP to send mail.</li>
+        <li><strong>Other mail provider:</strong> Choose IMAP to work with your server’s folders, or POP3 to download messages to <a href="organize.html#rules">local folders</a>. Both use SMTP to send mail.</li>
       </ul>
     </section>
 
@@ -54,9 +54,10 @@
 
     <section id="optional">
       <h2>Do I need to download MiniLM or connect an assistant?</h2>
-      <p>No. Both are off by default. You can read, write and search by keyword without either. Leave the boxes unchecked and choose <strong>Continue</strong> to skip the offers.</p>
+      <p>No. You can read, write and search by keyword without any AI features. They’re separate choices, all off by default. Leave the boxes unchecked and choose <strong>Continue</strong> to skip the offers.</p>
       <p><strong>Find messages by meaning</strong> offers a 23 MB download. Check <strong>Enable semantic search</strong> and choose <strong>Download and enable</strong> to run MiniLM locally. This starts indexing Local Folders, current accounts and accounts you add later. To choose accounts first, skip the offer and <a href="search.html#semantic">set it up in Settings</a>.</p>
-      <p>If Doodle Mail detects a compatible assistant, it may also offer to open <a href="assistants.html#connect">Agent access</a>. This is a separate choice. Setup alone doesn’t give any app permission to read mail.</p>
+      <p><a href="scout.html#setup">Scout</a> is built into Doodle Mail. To ask questions about your mail, summarize a conversation or get help replying, choose a provider and model in <strong>Settings → AI → Scout</strong>.</p>
+      <p>If Doodle Mail detects a compatible app, it may offer to open <a href="assistants.html#connect">External agents</a>. This lets other apps request read-only access. Setup alone doesn’t give them permission to read mail.</p>
     </section>
   </main>
   <footer class="wrap"><a href="index.html">← All guides</a><a class="link" href="search.html">Finding email →</a></footer>

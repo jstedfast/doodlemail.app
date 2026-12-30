@@ -16,7 +16,7 @@
     <nav aria-label="Main"><a href="docs/index.html">Docs</a><a href="terms.html">Terms of Service</a></nav>
   </header>
   <main class="guide wrap">
-    <p class="eyebrow">Last updated <time datetime="2026-12-27">December 27, 2026</time></p>
+    <p class="eyebrow">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
     <h1>Privacy Policy</h1>
     <p class="lead">Doodle Mail is a desktop email client, not a hosted mailbox. It connects directly to your providers and stores a profile on your computer. The Doodle Mail project doesn’t receive a copy of your mailbox when you connect an account.</p>
     <p>This policy covers the Doodle Mail desktop app and doodlemail.app. You can use a local archive without signing in. If you connect an account, you can <a href="#delete">remove it and revoke access</a> at any time.</p>
@@ -48,7 +48,7 @@
       <p>For password-based accounts, Doodle Mail uses your username and password or app password to sign in to the incoming mail server and the SMTP server you configure. It <a href="#storage">protects saved passwords on your computer</a>.</p>
       <ul>
         <li><strong>IMAP:</strong> Doodle Mail caches mail locally and synchronizes changes such as moving, flagging or deleting messages with your provider. Those changes can appear on your other devices.</li>
-        <li><strong>POP3:</strong> If you enable downloads, Doodle Mail copies new messages to your local Inbox and leaves the originals on the server. Removing the account doesn’t delete those local copies.</li>
+        <li><strong>POP3:</strong> Doodle Mail downloads messages automatically by default and leaves the originals on the server. <a href="docs/organize.html#rules">Rules and junk filtering</a> run on this computer. The junk filter learns from messages you label and shares its training across POP3 accounts on this device. Removing an account doesn’t delete local mail.</li>
       </ul>
     </section>
 
@@ -61,8 +61,24 @@
       </ul>
       <h3>Optional AI features</h3>
       <p><a href="docs/search.html#semantic">Semantic search</a> downloads MiniLM from Hugging Face when you choose to install it. The model compares your query with cached mail on your computer. Neither your search text nor your mail is sent to the model host. The app doesn’t train the model on your mail.</p>
-      <p><a href="docs/assistants.html">Agent access</a> is separate and off by default. If enabled, local apps can request read-only access. You choose accounts and actions for one request or until the assistant disconnects. Depending on your approval, an app can receive account and folder names, headers, search excerpts, message text or cached conversations. Reading an individual message may download it from your provider. The bridge doesn’t share attachment contents.</p>
-      <aside class="tip"><strong>A local connection doesn’t guarantee local processing.</strong> An assistant may send results to an external AI provider. Review its data handling and retention settings before approving. Permissions can span chats. Use <strong>Settings → AI → Agent access → Disconnect all</strong> to end current grants. This can’t recall information already shared.</aside>
+      <p><a href="#scout">Scout</a> is a separate, optional assistant built into Doodle Mail. It can send mail text to a provider you select.</p>
+      <p><a href="docs/assistants.html">External agents</a> are off by default. If enabled, local apps can request read-only access. You choose accounts and actions for one request or until the assistant disconnects. Depending on your approval, an app can receive account and folder names, headers, search excerpts, message text or cached conversations. Reading an individual message may download it from your provider. The bridge doesn’t share attachment contents.</p>
+      <aside class="tip"><strong>A local connection doesn’t guarantee local processing.</strong> An agent may send results to an external AI provider. Review its data handling and retention settings before approving. Permissions can span chats. Use <strong>Settings → AI → External agents → Disconnect all</strong> to end current grants. This can’t recall information already shared or turn off Scout.</aside>
+    </section>
+
+    <section id="scout">
+      <h2>What does Scout share?</h2>
+      <p><a href="docs/scout.html">Scout</a> is off until you choose a provider and model. Requests go to GitHub Copilot, ChatGPT (OpenAI), Claude (Anthropic) or a server on your computer. A local server can forward requests to a cloud service. Check your provider’s terms and retention settings before sharing mail. Scout doesn’t switch providers automatically.</p>
+      <p>Signing in and listing models don’t send mail. Testing a connection sends a short prompt without mail. Opening a message doesn’t request a summary, and opening a reply doesn’t request a suggestion.</p>
+      <ul>
+        <li><strong>Chat:</strong> The provider receives your prompt and the relevant chat history, including anything you paste. General chat doesn’t add mail. When you send a question in <strong>This email</strong> or <strong>This conversation</strong>, Scout includes text from that selection, which can contain quoted replies.</li>
+        <li><strong>My mail:</strong> Scout searches cached mail in the scope you choose. A cloud provider receives the question even if nothing matches. It can request up to two searches, see up to ten subjects and read up to five excerpts with subjects and available sent and received dates. With a local server, Scout searches first and sends the question only if it can verify matching excerpts. Follow-ups reuse the same sources.</li>
+        <li><strong>Summaries:</strong> Scout sends text from the open message or cached excerpts from up to 20 recent messages in the selected conversation, without headers or chat history. Choosing <strong>Ask Scout</strong> makes the summary and excerpts available for follow-up questions.</li>
+        <li><strong>Reply suggestions:</strong> Generating a suggestion sends your instructions and text from the original message, even if you quoted only part of it. Shortening or changing the tone also sends the last suggestion. Scout doesn’t include your draft or send the reply.</li>
+      </ul>
+      <p>Scout limits mail text to 6,000 characters per request, separate from your prompts and chat history. It excludes attachments, images and encrypted messages, even after you unlock them. Text you paste yourself is part of your prompt.</p>
+      <p>Doodle Mail keeps the current chat in memory. Choose <strong>New chat</strong> to clear it. It protects stored ChatGPT tokens and Claude API keys like saved mail passwords. Copilot uses an existing sign-in; Scout doesn’t store your GitHub credentials.</p>
+      <p>To disable Scout, choose <strong>None</strong> under <strong>Settings → AI → Scout</strong> and save. This doesn’t sign you out of ChatGPT or GitHub. Use <strong>Sign out now</strong> for ChatGPT to clear local tokens. Saving <strong>None</strong> removes the local Claude key; revoke the key separately in Claude Console. Disabling Scout or canceling a request can’t recall data already sent.</p>
     </section>
 
     <section id="limited-use">

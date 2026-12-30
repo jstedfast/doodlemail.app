@@ -136,10 +136,9 @@ input { width: 1em; height: 1em; margin: 0; }
 #roof li { padding: .8rem 1.4rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .9em; }
 #roof li strong { display: block; color: var(--ink); font-size: 1.1em; }
 .columns, .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6rem; margin-top: 2rem; }
-.optional { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #screenshots { border-top: 1px solid var(--rule); }
 .gallery { gap: 1.4rem; }
-.gallery a { text-decoration: none; font-weight: 650; cursor: zoom-in; }
+.gallery a { display: grid; grid-template-rows: 1fr auto; align-items: center; text-decoration: none; font-weight: 650; cursor: zoom-in; }
 .gallery img {
   display: block;
   width: 100%;
